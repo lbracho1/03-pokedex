@@ -22,7 +22,9 @@ import { EnvConfiguration, JoiValidationSchema } from './config';
       rootPath: join(__dirname, '..', 'public'),
     }),
 
-    MongooseModule.forRoot(process.env.MONGODB as string),
+    MongooseModule.forRoot(process.env.MONGODB as string, {
+      dbName: 'pokemonsdb'
+    }),
 
     PokemonModule,
 
